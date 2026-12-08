@@ -247,10 +247,29 @@ void opcontrol() {
     // Gives you some extras to make EZ-Template ezier
     ez_template_extras();
 
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      claw.move_velocity(-67);
+        }
+    else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      claw.move_velocity(67);
+    }
+    else {
+      claw.move_velocity(0);
+    }
+    
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      arm.move_velocity(67);
+        }
+    else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      arm.move_velocity(-67);
+    }
+    else {
+      arm.move_velocity(0);
+    }
     //chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
-     chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
-    // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
+    chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
+    //chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // . . .
