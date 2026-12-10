@@ -376,3 +376,19 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
+
+void autonomus() {
+
+chassis.pid_drive_set(12,DRIVE_SPEED);
+chassis.pid_wait(6);
+
+chassis.pid_turn_set(90, TURN_SPEED);
+
+claw.move(127);
+pros::delay(300);
+claw.move(0);
+claw.move(-127);
+pros::delay(300);
+claw.move(0);
+
+}
