@@ -377,10 +377,10 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . .
 
-void autonomus() {
+void matchauto() {
 
 chassis.pid_drive_set(12,DRIVE_SPEED);
-chassis.pid_wait(6);
+pros::delay(600);
 
 chassis.pid_turn_set(90, TURN_SPEED);
 
