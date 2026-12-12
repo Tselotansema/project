@@ -379,16 +379,16 @@ void measure_offsets() {
 
 void matchauto() {
 
-chassis.pid_drive_set(12,DRIVE_SPEED);
+chassis.pid_drive_set(30,DRIVE_SPEED);
 pros::delay(600);
 
-chassis.pid_turn_set(90, TURN_SPEED);
+//chassis.pid_turn_set(90, TURN_SPEED);
 
-claw.move(127);
-pros::delay(300);
-claw.move(0);
+arm.move(127);
+pros::delay(800);
+arm.move(0);
 claw.move(-127);
-pros::delay(300);
+pros::delay(1000);
 claw.move(0);
 
 }
