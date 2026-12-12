@@ -377,7 +377,7 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . .
 
-void matchauto() {
+void oneblock() {
 
 chassis.pid_drive_set(30,DRIVE_SPEED);
 pros::delay(600);
@@ -391,4 +391,18 @@ claw.move(-127);
 pros::delay(1000);
 claw.move(0);
 
+}
+void matchauto() {
+  chassis.pid_drive_set(30,DRIVE_SPEED);
+  chassis.pid_wait();
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_drive_set(30,DRIVE_SPEED);
+  chassis.pid_wait();
+  arm.move(127);
+  pros::delay(800);
+  arm.move(0);
+  claw.move(-127);
+  pros::delay(1000);
+  claw.move(0);
 }

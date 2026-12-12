@@ -58,7 +58,8 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Match Auto", matchauto},
+      //{"Match Auto", matchauto},
+      {"Score one block", oneblock},
   });
 
   // Initialize chassis and auton selector
